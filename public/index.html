@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Placement Log — Job Application Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <header class="masthead">
+    <div class="masthead-left">
+      <span class="eyebrow">Placement Season 2026</span>
+      <h1>Job Application Tracker</h1>
+    </div>
+    <div class="masthead-right">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="live-label">Log open</span>
+    </div>
+  </header>
+
+  <section class="stats-strip" id="statsStrip">
+    <div class="stat" data-status="total">
+      <span class="stat-value" id="statTotal">0</span>
+      <span class="stat-label">Total logged</span>
+    </div>
+    <div class="stat" data-status="Applied">
+      <span class="stat-value" id="statApplied">0</span>
+      <span class="stat-label">Applied</span>
+    </div>
+    <div class="stat" data-status="OA">
+      <span class="stat-value" id="statOA">0</span>
+      <span class="stat-label">OA / Test</span>
+    </div>
+    <div class="stat" data-status="Interview">
+      <span class="stat-value" id="statInterview">0</span>
+      <span class="stat-label">Interview</span>
+    </div>
+    <div class="stat" data-status="Offer">
+      <span class="stat-value" id="statOffer">0</span>
+      <span class="stat-label">Offers</span>
+    </div>
+    <div class="stat" data-status="Rejected">
+      <span class="stat-value" id="statRejected">0</span>
+      <span class="stat-label">Rejected</span>
+    </div>
+  </section>
+
+  <main class="layout">
+
+    <section class="panel entry-panel">
+      <h2 class="panel-title">New log entry</h2>
+      <form id="entryForm" class="entry-form">
+        <div class="field">
+          <label for="company">Company</label>
+          <input type="text" id="company" name="company" placeholder="e.g. Acme Corp" required />
+        </div>
+        <div class="field">
+          <label for="role">Role</label>
+          <input type="text" id="role" name="role" placeholder="e.g. SDE Intern" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+              <option value="Applied">Applied</option>
+              <option value="OA">OA / Test</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date_applied">Date applied</label>
+            <input type="date" id="date_applied" name="date_applied" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Notes <span class="optional">optional</span></label>
+          <textarea id="notes" name="notes" rows="2" placeholder="Referral, round details, links..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Add to log</button>
+      </form>
+    </section>
+
+    <section class="panel log-panel">
+      <div class="log-header">
+        <h2 class="panel-title">Log entries</h2>
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab is-active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="Applied">Applied</button>
+          <button class="filter-tab" data-filter="OA">OA</button>
+          <button class="filter-tab" data-filter="Interview">Interview</button>
+          <button class="filter-tab" data-filter="Offer">Offer</button>
+          <button class="filter-tab" data-filter="Rejected">Rejected</button>
+        </div>
+      </div>
+
+      <div id="logList" class="log-list">
+        <!-- entries injected here -->
+      </div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <p>No entries yet.</p>
+        <span>Log your first application on the left to start tracking.</span>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
