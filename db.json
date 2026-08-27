@@ -1,0 +1,14 @@
+{
+  "nextId": 2,
+  "applications": [
+    {
+      "id": 1,
+      "company": "google",
+      "role": "sde",
+      "status": "Applied",
+      "date_applied": "2026-08-26",
+      "notes": "no",
+      "created_at": "2026-08-26T19:48:13.279Z"
+    }
+  ]
+}

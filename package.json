@@ -1,0 +1,15 @@
+{
+  "name": "job-application-tracker",
+  "version": "1.0.0",
+  "description": "A full-stack job application tracker to log and monitor placement applications. Built with Express and vanilla JS, data stored in a local JSON file.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["nodejs", "express", "full-stack", "job-tracker"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
