@@ -48,14 +48,14 @@ npm start
 
 Then open `http://localhost:3000` in your browser. On first run, an empty `db.json` file is created automatically.
 
-## How this project is structured (for explaining it in interviews)
+## How this project is structured 
 
 - The **frontend** is plain JS calling a REST API — no build step, no framework overhead, easy to reason about.
 - The **backend** exposes a small REST API and does input validation server-side (e.g. required fields on create).
 - The **storage layer** is a JSON file read and written with Node's `fs` module, wrapped behind simple `loadData()` / `saveData()` functions in `server.js`. Because the rest of the app only ever calls those two functions, swapping in a real database later (SQLite, PostgreSQL, MongoDB) means changing just that one layer — the API routes and frontend don't need to change.
 - Possible next steps to extend this project: add user authentication (so multiple users can each have their own log), swap in a real database for production, add sorting/search, or deploy it live (e.g. Render, Railway, or Fly.io).
 
-## Ideas to extend further
+## Future possibility
 
 - Authentication (login per user)
 - Search and sort applications
